@@ -31,7 +31,7 @@ Its items can then be imported as usual.
 The heap is allocated in the space left at the end of the RAM.
 See [Ariel OS memory layout][memory-layout-book].
 
-Applications must adjust the value of the laze variable `heapsize_required` with the size (in bytes) that they require:
+Applications must adjust the value of the [laze variable][laze-variables-book] `heapsize_required` with the size (in bytes) that they require:
 
 ```yaml
 apps:
@@ -61,3 +61,4 @@ Depending on the allocator and on the item initiating the allocation (e.g., [`Ve
 [heapless-docsrs]: https://docs.rs/heapless/latest/heapless/
 [memory-layout-book]: ./memory-layout.md
 [vec-push-alloc-std-docs]: https://doc.rust-lang.org/stable/alloc/vec/struct.Vec.html#method.push
+[laze-variables-book]: ./build-system.md#laze-variables

@@ -11,7 +11,7 @@
     - `parent`: The closest Embassy HAL's laze context.
     - `selects`: A [rustc-target](#adding-support-for-a-processor-architecture) module or one of the `cortex-m*` modules if applicable.
     - `provides`: laze modules, mostly named `has_*`, that list the functionality supported by the MCU and for which support is implemented.
-    - `env`: Various laze variables listed in [the table below](#laze-variables-for-mcu-laze-contexts).
+    - `env`: Various [laze variables][laze-variables-book] listed in [the table below](#laze-variables-for-mcu-laze-contexts).
 - In `doc/support_matrix.yml`:
   - Add an entry under `chips`, with the laze context and supported features.
   - Update the generated support pages from the book using `laze build update-book`.
@@ -97,3 +97,4 @@ the processor architecture to `ariel-os-bench`, `ariel-os-rt`, `ariel-os-threads
 [probe-rs-book]: ./flashing-debugging.md#debug-interfaces-protocols-and-probes
 [probe-rs-target-website]: https://probe.rs/targets/
 [nvm-glossary-book]: ./glossary.md#non-volatile-memory
+[laze-variables-book]: ./build-system.md#laze-variables
