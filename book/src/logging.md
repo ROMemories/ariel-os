@@ -24,7 +24,7 @@ async fn main() {
 ## Filtering Logs
 
 In Ariel OS, the log level defaults to `info`. It can be configured using the
-laze variable `LOG`.
+[laze variable][laze-variables-book] `LOG`.
 Depending on the logger, it may be possible to configure different levels per crate or per module.
 
 Example:
@@ -165,3 +165,4 @@ When multiple tasks of the same name exist, which variant is used depends on whi
 [laze-tasks-book]: ./build-system.md#laze-tasks
 [rtt-book]: ./flashing-debugging.md#real-time-transfer-rtt
 [register_custom_transport_fn]: https://ariel-os.github.io/ariel-os/dev/docs/api/ariel_os/log/transport/fn.register_custom_transport.html
+[laze-variables-book]: ./build-system.md#laze-variables

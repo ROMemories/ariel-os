@@ -1,6 +1,6 @@
 # [laze]
 
-Ariel OS makes use of the laze build system to run cargo with the
+Ariel OS makes use of the laze build system to run Cargo with the
 correct parameters for a specific board and application.
 
 laze provides a `laze build -b <builder>` command, which in Ariel OS, internally uses `cargo build`.
@@ -65,6 +65,36 @@ laze build -b <builder>
 
 In simple cases, when the board has only one compilation target, laze builders directly correspond to boards.
 However a board—and even a chip—can also have multiple laze builders, e.g., when a board comprises multiple MCUs, or when an MCU contains multiple cores with separate flash memories.
+
+## laze variables
+
+laze allows providing variables in contexts and modules, which can be used for interpolation or to pass their values as shell environment variables to the underlying command.
+Variables are defined using the `env` key; to make them global laze variables, they must be defined using `env.global` instead:
+
+```yaml
+apps:
+  - name: <project-name>
+    env:
+      global:
+        foo: "bar"
+        # or, if `foo` is a sequence:
+        foo:
+          - "bar"
+```
+
+> [!NOTE]
+> If the variable is used for string interpolation and requires quoting, the value must be double-quoted (e.g., `'"bar"'`), so that YAML preserves the inner quotation marks.
+
+In Ariel OS, shell environment variables can be passed to the underlying Cargo command using the following:
+
+```yaml
+apps:
+  - name: <project-name>
+    env:
+      global:
+        CARGO_ENV:
+          - FOO=bar
+```
 
 ## Out-of-tree applications
 
