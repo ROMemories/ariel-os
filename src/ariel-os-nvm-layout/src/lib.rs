@@ -9,6 +9,7 @@ pub mod partition_table;
 use crate::helpers::u64_from_env;
 
 /// Struct holding Non Volatile Memory info.
+#[derive(Debug, Copy, Clone, PartialEq, Eq)]
 pub struct Nvm {
     pub total_size: u64,
     pub start_address: u64,
@@ -36,6 +37,7 @@ impl Nvm {
 
 /// Get RAM info.
 ///
+#[derive(Debug, Copy, Clone, PartialEq, Eq)]
 pub struct Ram {
     pub start_address: u64,
     pub size: u64,
