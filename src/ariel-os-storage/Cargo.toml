@@ -16,6 +16,9 @@ postcard = { version = "1.0.8", features = ["postcard-derive"] }
 sequential-storage = { version = "6.0.1", features = ["arrayvec"] }
 serde = { workspace = true, default-features = false }
 
+[build-dependencies]
+ariel-os-utils = { workspace = true }
+
 [target.'cfg(context = "rp")'.dependencies]
 embassy-time = { workspace = true, default-features = false }
 
